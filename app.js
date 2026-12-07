@@ -33,7 +33,12 @@ for (const service of clinic.services) {
   const card = element('details');
   const summary = element('summary', service.name);
   summary.append(element('small', service.caption + (service.price ? ' · ' + service.price : '')));
-  card.append(summary, element('p', service.detail), link('Записаться по этой услуге', '#contacts', 'text-link'));
+  const action = link('Записаться по этой услуге', '#contacts', 'text-link');
+  if (clinic.demo) action.addEventListener('click', () => {
+    byId('demo-service').value = service.name;
+    byId('demo-booking').open = true;
+  });
+  card.append(summary, element('p', service.detail), action);
   byId('service-list').append(card);
 }
 byId('care').hidden = !clinic.services.length;
@@ -69,7 +74,7 @@ if (address) {
 byId('directions').textContent = clinic.directions;
 for (const line of clinic.hours) byId('hours').append(element('li', line));
 if (clinic.hours.length) {
-  byId('footer-hours').textContent = clinic.hours.join(' · ');
+  byId('footer-hours').textContent = clinic.hours.join('\n');
   byId('footer-hours').hidden = false;
 }
 showLink('map', https(clinic.mapUrl) || (!clinic.demo && clinic.address ? 'https://yandex.ru/maps/?text=' + encodeURIComponent(address) : ''));
