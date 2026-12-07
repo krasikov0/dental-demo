@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#81b7d4"><meta name="description" content="Семейная стоматология. Направления лечения, первый визит, специалисты и контакты.">
+<meta name="theme-color" content="#56794e"><meta name="description" content="Семейная стоматология. Направления лечения, первый визит, специалисты и контакты.">
 <title>Флора Дент — семейная стоматология</title>
-<link rel="stylesheet" href="style.css"><script defer src="clinic.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=green"><script defer src="clinic.js"></script><script defer src="app.js?v=green"></script>
 </head><body>
 <a class="skip" href="#visit">К содержанию</a>
 <main id="top">
 <section class="hero" aria-labelledby="headline">
-<img id="landscape" class="landscape" src="assets/meadow.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+<img id="landscape" class="landscape" src="assets/meadow-green.jpg" width="1536" height="1024" alt="" fetchpriority="high">
 <canvas id="tooth-motion" class="landscape" aria-hidden="true" hidden></canvas>
 <div class="glass">
 <header><a class="wordmark" href="#top"><i aria-hidden="true">✳</i><span data-brand>Флора Дент</span></a>
@@ -29,10 +29,20 @@
 <section class="section team" id="team"><div class="section-kicker">Команда</div><h2 class="reveal">Ваши <em>врачи</em></h2><div class="team-grid" id="doctors"></div></section>
 <section class="section cases" id="cases"><div class="section-kicker">Примеры лечения</div><h2 class="reveal">Как решают <em>разные задачи.</em></h2>
 <p class="intro">Демонстрационные истории. В каждой — повод обращения, решение и результат по условному сценарию.</p>
-<div class="case-grid">
-<a class="case-card" href="cases.html#restoration"><small>Терапия</small><h3>Восстановление зуба после кариеса</h3><span>Чувствительность и повреждение рядом со старой пломбой.</span><b>Читать кейс</b></a>
-<a class="case-card" href="cases.html#retreatment"><small>Сложный случай</small><h3>Повторное лечение каналов</h3><span>Зуб под коронкой стал болезненным при накусывании.</span><b>Читать кейс</b></a>
-<a class="case-card" href="cases.html#child"><small>Детский приём</small><h3>Знакомство с врачом после неудачного визита</h3><span>Ребёнок тревожился и отказывался садиться в кресло.</span><b>Читать кейс</b></a></div>
+<div class="case-stories inline-stories">
+<article id="restoration"><small>Терапия · демонстрационный кейс</small><h2>Восстановление зуба после кариеса</h2><dl>
+<dt>С чем пришли</dt><dd>Пациент заметил чувствительность к холодному и шероховатость возле старой пломбы.</dd>
+<dt>Как действовали</dt><dd>Врач осмотрел зуб и оценил состояние тканей рядом с пломбой. После диагностики обсудили, какую часть зуба нужно восстановить.</dd>
+<dt>Результат в этом примере</dt><dd>Повреждённую часть восстановили пломбой, затем проверили прикус и дали рекомендации по уходу.</dd></dl></article>
+<article id="retreatment"><small>Эндодонтия · демонстрационный кейс</small><h2>Сложный случай под коронкой</h2><dl>
+<dt>С чем пришли</dt><dd>Ранее леченный зуб начал болеть при накусывании. Пациент хотел понять, можно ли его сохранить.</dd>
+<dt>Как действовали</dt><dd>Врач сопоставил жалобы с осмотром и снимком. Обсудил возможность повторного лечения каналов и альтернативы. После оценки прогноза согласовали лечение по этапам.</dd>
+<dt>Результат в этом примере</dt><dd>Каналы перелечили и восстановили зуб новой коронкой. В план включили контрольный осмотр.</dd></dl></article>
+<article id="child"><small>Детский приём · демонстрационный кейс</small><h2>Первый спокойный визит после неудачного опыта</h2><dl>
+<dt>С чем пришли</dt><dd>Ребёнок боялся кресла и инструментов. Родители хотели начать с осмотра без спешки.</dd>
+<dt>Как действовали</dt><dd>Врач объяснил, что будет происходить, показал инструменты и договорился с ребёнком о сигнале для паузы.</dd>
+<dt>Результат в этом примере</dt><dd>Удалось провести осмотр. Следующий визит согласовали с родителями с учётом того, как ребёнок перенёс знакомство.</dd></dl></article>
+</div>
 </section>
 <section class="section faq" id="faq"><div class="section-kicker">Вопросы перед приёмом</div><h2 class="reveal">Хорошо <em>знать заранее.</em></h2>
 <div class="faq-grid"><div><h3>Подготовка</h3><details><summary>Что взять на первый приём?</summary><p>Если у вас есть недавние снимки или выписки по теме визита, возьмите их с собой. Какие документы понадобятся для оформления, уточните у администратора.</p></details>
@@ -53,7 +63,7 @@
 </main><footer class="footer">
 <div class="footer-main">
 <div><a class="footer-name" href="#top" data-brand>Флора Дент</a><p>Семейная стоматология</p></div>
-<nav aria-label="Пациентам"><strong>Пациентам</strong><a href="#care">Услуги и цены</a><a href="#visit">Первый визит</a><a href="cases.html">Кейсы</a><a href="#faq">Частые вопросы</a></nav>
+<nav aria-label="Пациентам"><strong>Пациентам</strong><a href="#care">Услуги и цены</a><a href="#visit">Первый визит</a><a href="#cases">Кейсы</a><a href="#faq">Частые вопросы</a></nav>
 <div class="footer-contact"><strong>Контакты</strong><a href="#contacts">Адрес и график приёма</a><a id="footer-phone" hidden></a><p id="footer-address" hidden></p><p id="footer-hours" hidden></p></div>
 </div>
 <div class="footer-base"><div><p id="legal"></p><div id="documents"></div></div><a href="#top">Наверх</a></div>
