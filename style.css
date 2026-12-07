@@ -98,32 +98,27 @@ body{background:var(--paper)}.section-kicker,.visit-list small,h2 em,.team p,.vi
 
 .clinic-footer {
   background: radial-gradient(ellipse at 2% 5%, #315538, transparent 65%), var(--forest);
-  padding-top: clamp(32px, 5vw, 64px);
-}
-.clinic-footer .footer-main,
-.clinic-footer .footer-base {
-  max-width: 1300px;
-  margin-inline: auto;
+  padding-block: clamp(32px, 5vw, 64px);
 }
 .clinic-footer .footer-main {
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  max-width: 1300px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(235px, 330px);
   align-items: start;
-  gap: clamp(24px, 6vw, 88px);
-  padding-bottom: 28px;
+  gap: clamp(22px, 5vw, 74px);
+  padding-bottom: 0;
 }
-.footer-overview { display: grid; gap: clamp(24px, 4vw, 48px); align-self: center; min-width: 0; }
-.footer-identity { display: flex; align-items: flex-start; gap: clamp(12px, 2vw, 26px); }
-.footer-identity > div { min-width: 0; }
-.footer-mark { color: var(--acid); font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1; }
-.footer-identity .footer-name { font-style: italic; }
-.footer nav.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px clamp(16px, 2.8vw, 34px);
-}
+.footer-brand { display: inline-flex; align-items: center; gap: .55rem; }
+.footer-brand:hover { text-decoration: none; }
+.footer-brand .footer-name { font-size: clamp(1.9rem, 3.65vw, 3.75rem); }
+.footer-mark { color: var(--acid); font-size: clamp(1.3rem, 2.4vw, 2.2rem); line-height: 1; }
+.footer-overview > p { margin-top: 6px; }
+#footer-docs { margin-top: 16px; font-size: .88rem; }
+.clinic-footer nav.footer-links { gap: 7px; }
+.footer-links strong { margin-bottom: 4px; font-size: .9rem; }
 .clinic-footer .footer-contact {
   gap: 6px;
-  padding: clamp(17px, 2.3vw, 28px);
+  padding: clamp(15px, 2vw, 23px);
   background: rgba(235, 250, 229, .06);
   border: 1px solid rgba(235, 250, 229, .23);
   border-radius: 17px;
@@ -133,12 +128,9 @@ body{background:var(--paper)}.section-kicker,.visit-list small,h2 em,.team p,.vi
 .clinic-footer #footer-phone { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; }
 .clinic-footer #footer-hours { white-space: pre-line; font-size: .9rem; }
 .clinic-footer .footer-contact .pill { justify-self: start; margin-top: 8px; color: #223422; }
-.clinic-footer .footer-base { align-items: center; }
-.clinic-footer .footer-base p { margin: 0; }
-.footer-top { white-space: nowrap; }
-.footer-top span { color: var(--acid); margin-left: .3em; }
 @media (max-width: 760px) {
   #contacts .contact-grid > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
   .clinic-footer .footer-main { grid-template-columns: 1fr; }
-  .clinic-footer .footer-base { align-items: start; }
+  .clinic-footer nav.footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-links strong { grid-column: 1 / -1; }
 }

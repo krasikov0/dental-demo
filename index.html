@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#81b7d4"><meta name="description" content="Семейная стоматология. Направления лечения, первый визит, специалисты и контакты.">
 <title>Флора Дент — семейная стоматология</title>
-<link rel="stylesheet" href="style.css?v=footer-layout"><script defer src="clinic.js?v=services-layout"></script><script defer src="app.js?v=services-layout"></script>
+<link rel="stylesheet" href="style.css?v=footer-clean"><script defer src="clinic.js?v=services-layout"></script><script defer src="app.js?v=footer-clean"></script>
 </head><body>
 <a class="skip" href="#visit">К содержанию</a>
 <main id="top">
@@ -73,20 +73,20 @@
 <footer class="footer clinic-footer">
   <div class="footer-main">
     <div class="footer-overview">
-      <div class="footer-identity">
+      <a class="footer-brand" href="#top">
         <span class="footer-mark" aria-hidden="true">✳</span>
-        <div>
-          <a class="footer-name" href="#top" data-brand>Флора Дент</a>
-          <p>Семейная стоматология</p>
-        </div>
-      </div>
-      <nav class="footer-links" aria-label="Пациентам">
-        <a href="#care">Услуги и цены</a>
-        <a href="#visit">Первый визит</a>
-        <a href="#cases">Кейсы</a>
-        <a href="#faq">Частые вопросы</a>
-      </nav>
+        <span class="footer-name" data-brand>Флора Дент</span>
+      </a>
+      <p>Семейная стоматология</p>
+      <div id="footer-docs" hidden><p id="legal"></p><div id="documents"></div></div>
     </div>
+    <nav class="footer-links" aria-label="Пациентам">
+      <strong>Пациентам</strong>
+      <a href="#care">Услуги и цены</a>
+      <a href="#visit">Первый визит</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#faq">Частые вопросы</a>
+    </nav>
     <div class="footer-contact">
       <a class="footer-contact-label" href="#contacts">Контакты и запись</a>
       <span id="footer-phone" hidden></span>
@@ -94,10 +94,6 @@
       <p id="footer-hours" hidden></p>
       <a class="pill" href="#contacts">Записаться на приём</a>
     </div>
-  </div>
-  <div class="footer-base">
-    <div><p id="legal"></p><div id="documents"></div></div>
-    <a href="#top" class="footer-top">Наверх <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 </body></html>

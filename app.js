@@ -108,9 +108,16 @@ const actions = [
 actions.forEach(([label, url], index) => byId('contact-actions').append(link(label, url, index === 0 ? 'pill' : 'text-link')));
 if (actions.length) byId('booking-note').textContent = 'Выберите удобный способ связаться с администратором.';
 else if (!clinic.demo) byId('booking-note').textContent = 'Способы записи уточняются.';
-byId('legal').textContent = clinic.demo ? 'Демонстрационный сайт стоматологии. Портреты иллюстративные.' :
-  [clinic.legalName, clinic.license].filter(Boolean).join('\n');
-for (const doc of clinic.documents) if (https(doc.url)) byId('documents').append(link(doc.label, https(doc.url)));
+if (!clinic.demo) {
+  const legal = byId('legal');
+  const documents = byId('documents');
+  legal.textContent = [clinic.legalName, clinic.license].filter(Boolean).join('\n');
+  for (const doc of clinic.documents) {
+    const url = https(doc.url);
+    if (url) documents.append(link(doc.label, url));
+  }
+  byId('footer-docs').hidden = !legal.textContent && !documents.childElementCount;
+}
 
 if (!clinic.demo && clinic.address && https(clinic.siteUrl)) {
   const schema = document.createElement('script');
