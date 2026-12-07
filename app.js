@@ -72,15 +72,29 @@ if (clinic.hours.length) {
   byId('footer-hours').textContent = clinic.hours.join(' · ');
   byId('footer-hours').hidden = false;
 }
-showLink('map', https(clinic.mapUrl) || (clinic.address ? 'https://yandex.ru/maps/?text=' + encodeURIComponent(address) : ''));
-const booking = https(clinic.bookingUrl);
+showLink('map', https(clinic.mapUrl) || (!clinic.demo && clinic.address ? 'https://yandex.ru/maps/?text=' + encodeURIComponent(address) : ''));
+const booking = clinic.demo ? '' : https(clinic.bookingUrl);
 const number = clinic.phone.replace(/[^+\d]/g, '');
-const phone = /^\+?\d{7,15}$/.test(number) ? 'tel:' + number : '';
-if (phone) {
-  byId('footer-phone').textContent = clinic.phone;
-  showLink('footer-phone', phone);
+const phone = !clinic.demo && /^\+?\d{7,15}$/.test(number) ? 'tel:' + number : '';
+if (clinic.phone) {
+  const footerPhone = byId('footer-phone');
+  footerPhone.hidden = false;
+  footerPhone.append(phone ? link(clinic.phone, phone) : element('span', clinic.phone));
 }
-const telegram = /^[a-z][a-z0-9_]{3,31}$/i.test(clinic.telegram) ? 'https://t.me/' + clinic.telegram : '';
+if (clinic.demo) {
+  byId('contact-number').textContent = clinic.phone;
+  byId('contact-number').hidden = !clinic.phone;
+  byId('demo-contact-note').hidden = false;
+  byId('demo-booking').hidden = false;
+  byId('booking-note').textContent = 'Выберите услугу и удобное время.';
+  for (const service of clinic.services) byId('demo-service').append(element('option', service.name));
+  byId('demo-form').addEventListener('submit', event => {
+    event.preventDefault();
+    byId('demo-result').textContent = 'Вы выбрали: ' + byId('demo-service').value + ', ' +
+      byId('demo-time').value + '. Это пробная запись.';
+  });
+}
+const telegram = !clinic.demo && /^[a-z][a-z0-9_]{3,31}$/i.test(clinic.telegram) ? 'https://t.me/' + clinic.telegram : '';
 const actions = [
   ['Выбрать время онлайн', booking],
   [clinic.phone ? 'Позвонить · ' + clinic.phone : '', phone],

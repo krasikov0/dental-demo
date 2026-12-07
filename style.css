@@ -32,3 +32,11 @@ body{background:var(--paper)}.section-kicker,.visit-list small,h2 em,.team p,.vi
 
 .inline-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.inline-stories article{margin:0;padding:clamp(18px,2.4vw,32px);background:var(--pale)}.inline-stories h2{font-size:clamp(1.7rem,2.8vw,2.55rem);margin-bottom:20px}.inline-stories dd{font-size:1rem}
 @media(max-width:850px){.inline-stories{grid-template-columns:1fr}}
+
+.contact-number{font:600 clamp(1.3rem,3vw,2rem)/1.2 Inter,Arial,sans-serif;margin:12px 0}
+#demo-booking{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#demo-booking summary{cursor:pointer;font-weight:650}
+#demo-form{display:grid;gap:12px;margin-top:12px;max-width:320px}
+#demo-form label{font-size:.92rem;font-weight:600}
+#demo-form .pill{justify-self:start}
+#demo-result:empty{display:none}

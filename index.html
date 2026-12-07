@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#81b7d4"><meta name="description" content="Семейная стоматология. Направления лечения, первый визит, специалисты и контакты.">
 <title>Флора Дент — семейная стоматология</title>
-<link rel="stylesheet" href="style.css?v=original-hero"><script defer src="clinic.js"></script><script defer src="app.js?v=green"></script>
+<link rel="stylesheet" href="style.css?v=contacts"><script defer src="clinic.js?v=contacts"></script><script defer src="app.js?v=contacts"></script>
 </head><body>
 <a class="skip" href="#visit">К содержанию</a>
 <main id="top">
@@ -26,7 +26,7 @@
 <section class="section services" id="care"><div class="section-kicker">Услуги и цены</div><h2 class="reveal">Какая помощь<br><em>вам нужна?</em></h2>
 <div class="service-grid" id="service-list"></div><p class="fineprint" id="price-note">Стоимость услуг можно уточнить у администратора. Итоговый план обсуждается после осмотра.</p><a id="price-list" class="text-link" hidden>Открыть прайс-лист</a></section>
 <section class="consult"><div class="section-kicker">Консультация</div><h2 class="reveal">Начните <em>со знакомства.</em></h2><p id="consult-text">Если вы не знаете, к кому записаться, администратор поможет выбрать специалиста.</p><a class="pill" href="#contacts">Связаться с клиникой</a></section>
-<section class="section team" id="team"><div class="section-kicker">Команда</div><h2 class="reveal">Ваши <em>врачи</em></h2><div class="team-grid" id="doctors"></div></section>
+<section class="section team" id="team"><div class="section-kicker">Команда</div><h2 class="reveal">Наши <em>врачи</em></h2><div class="team-grid" id="doctors"></div></section>
 <section class="section cases" id="cases"><div class="section-kicker">Примеры лечения</div><h2 class="reveal">Как решают <em>разные задачи.</em></h2>
 <p class="intro">Демонстрационные истории. В каждой — повод обращения, решение и результат по условному сценарию.</p>
 <div class="case-stories inline-stories">
@@ -59,12 +59,20 @@
 </div></div></section>
 <section class="section contacts" id="contacts"><div class="section-kicker">Контакты и запись</div><h2 class="reveal">Давайте <em>встретимся.</em></h2>
 <div class="contact-grid"><div><h3>Как добраться</h3><address id="address">Адрес и график появятся после подключения клиники.</address><p id="directions"></p><ul id="hours"></ul><a id="map" class="text-link" hidden>Построить маршрут</a></div>
-<div><h3>Записаться на приём</h3><p id="booking-note">На демосайте можно посмотреть, где будут телефон и способы записи клиники.</p><div class="contact-actions" id="contact-actions"></div></div></div></section>
+<div><h3>Записаться на приём</h3><p id="booking-note">Выберите удобный способ записи.</p>
+<p id="contact-number" class="contact-number" hidden></p>
+<div class="contact-actions" id="contact-actions"></div>
+<details id="demo-booking" hidden><summary>Выбрать время онлайн</summary>
+<form id="demo-form">
+<label>Услуга<select id="demo-service" required><option>Первичная консультация</option></select></label>
+<label>Удобное время<select id="demo-time" required><option>Утро · 10:00</option><option>День · 14:30</option><option>Вечер · 18:00</option></select></label>
+<button class="pill" type="submit">Проверить запись</button><p id="demo-result" role="status"></p>
+</form></details><p id="demo-contact-note" class="fineprint" hidden>Адрес, телефон и цены приведены для демонстрации.</p></div></div></section>
 </main><footer class="footer">
 <div class="footer-main">
 <div><a class="footer-name" href="#top" data-brand>Флора Дент</a><p>Семейная стоматология</p></div>
 <nav aria-label="Пациентам"><strong>Пациентам</strong><a href="#care">Услуги и цены</a><a href="#visit">Первый визит</a><a href="#cases">Кейсы</a><a href="#faq">Частые вопросы</a></nav>
-<div class="footer-contact"><strong>Контакты</strong><a href="#contacts">Адрес и график приёма</a><a id="footer-phone" hidden></a><p id="footer-address" hidden></p><p id="footer-hours" hidden></p></div>
+<div class="footer-contact"><strong>Контакты</strong><a href="#contacts">Адрес и график приёма</a><span id="footer-phone" hidden></span><p id="footer-address" hidden></p><p id="footer-hours" hidden></p></div>
 </div>
 <div class="footer-base"><div><p id="legal"></p><div id="documents"></div></div><a href="#top">Наверх</a></div>
 </footer>
