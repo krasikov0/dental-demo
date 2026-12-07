@@ -96,21 +96,49 @@ body{background:var(--paper)}.section-kicker,.visit-list small,h2 em,.team p,.vi
 #contacts .contact-actions:empty { display: none; }
 #contacts #demo-contact-note { margin-inline: 4px; }
 
-.footer:has(.footer-identity) {
+.clinic-footer {
   background: radial-gradient(ellipse at 2% 5%, #315538, transparent 65%), var(--forest);
-  padding-top: clamp(38px, 6vw, 78px);
+  padding-top: clamp(32px, 5vw, 64px);
 }
+.clinic-footer .footer-main,
+.clinic-footer .footer-base {
+  max-width: 1300px;
+  margin-inline: auto;
+}
+.clinic-footer .footer-main {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: start;
+  gap: clamp(24px, 6vw, 88px);
+  padding-bottom: 28px;
+}
+.footer-overview { display: grid; gap: clamp(24px, 4vw, 48px); align-self: center; min-width: 0; }
 .footer-identity { display: flex; align-items: flex-start; gap: clamp(12px, 2vw, 26px); }
-.footer-mark { color: var(--acid); font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1; }
+.footer-identity > div { min-width: 0; }
+.footer-mark { color: var(--acid); font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1; }
 .footer-identity .footer-name { font-style: italic; }
-.footer:has(.footer-identity) .footer-main { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 26px; }
-.footer:has(.footer-identity) .footer-contact { gap: 5px; }
-.footer:has(.footer-identity) .footer-contact p { margin: 0; }
-.footer-contact #footer-phone { font-size: clamp(1.15rem, 2vw, 1.65rem); }
-.footer-contact #footer-hours { white-space: pre-line; }
-.footer-contact .pill { justify-self: start; margin-top: 9px; color: #223422; }
-.footer nav.footer-links { display: flex; flex-wrap: wrap; gap: 8px clamp(14px, 3vw, 36px); padding: 18px 0; border-top: 1px solid #ffffff38; }
+.footer nav.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 2.8vw, 34px);
+}
+.clinic-footer .footer-contact {
+  gap: 6px;
+  padding: clamp(17px, 2.3vw, 28px);
+  background: rgba(235, 250, 229, .06);
+  border: 1px solid rgba(235, 250, 229, .23);
+  border-radius: 17px;
+}
+.clinic-footer .footer-contact p { margin: 0; }
+.clinic-footer .footer-contact-label { color: var(--acid); font-size: .88rem; font-weight: 650; }
+.clinic-footer #footer-phone { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; }
+.clinic-footer #footer-hours { white-space: pre-line; font-size: .9rem; }
+.clinic-footer .footer-contact .pill { justify-self: start; margin-top: 8px; color: #223422; }
+.clinic-footer .footer-base { align-items: center; }
+.clinic-footer .footer-base p { margin: 0; }
+.footer-top { white-space: nowrap; }
+.footer-top span { color: var(--acid); margin-left: .3em; }
 @media (max-width: 760px) {
   #contacts .contact-grid > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
-  .footer:has(.footer-identity) .footer-main { grid-template-columns: 1fr; }
+  .clinic-footer .footer-main { grid-template-columns: 1fr; }
+  .clinic-footer .footer-base { align-items: start; }
 }
