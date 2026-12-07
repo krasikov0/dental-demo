@@ -25,6 +25,11 @@ function showLink(id, url) {
   byId(id).hidden = false;
 }
 
+function setSectionVisibility(id, visible) {
+  byId(id).hidden = !visible;
+  for (const anchor of document.querySelectorAll('a[href="#' + id + '"]')) anchor.hidden = !visible;
+}
+
 document.title = clinic.name + ' — стоматология' + (clinic.city ? ' · ' + clinic.city : '');
 for (const node of document.querySelectorAll('[data-brand]')) node.textContent = clinic.name;
 if (clinic.city) byId('hero-location').textContent += ' · ' + clinic.city;
@@ -37,17 +42,18 @@ for (const service of clinic.services) {
   if (clinic.demo) action.addEventListener('click', () => {
     byId('demo-service').value = service.name;
     byId('demo-booking').open = true;
+    byId('demo-result').textContent = '';
   });
   card.append(summary, element('p', service.detail), action);
   byId('service-list').append(card);
 }
-byId('care').hidden = !clinic.services.length;
+setSectionVisibility('care', clinic.services.length > 0);
 const fullPrice = https(clinic.priceListUrl);
 showLink('price-list', fullPrice);
 if (clinic.consultationPrice) byId('consult-text').textContent = 'Первичная консультация — ' + clinic.consultationPrice + '. Администратор поможет выбрать специалиста.';
 
 const doctors = clinic.doctors.filter(doctor => clinic.demo || doctor.name);
-byId('team').hidden = !doctors.length;
+setSectionVisibility('team', doctors.length > 0);
 for (const doctor of doctors) {
   const card = element('article');
   if (doctor.photo && https(doctor.photo)) {
@@ -93,7 +99,9 @@ if (clinic.demo) {
   byId('demo-booking').hidden = false;
   byId('booking-note').textContent = 'Выберите услугу и удобное время.';
   for (const service of clinic.services) byId('demo-service').append(element('option', service.name));
-  byId('demo-form').addEventListener('submit', event => {
+  const form = byId('demo-form');
+  form.addEventListener('change', () => { byId('demo-result').textContent = ''; });
+  form.addEventListener('submit', event => {
     event.preventDefault();
     byId('demo-result').textContent = 'Вы выбрали: ' + byId('demo-service').value + ', ' +
       byId('demo-time').value + '. Это пробная запись.';
