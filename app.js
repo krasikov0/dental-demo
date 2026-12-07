@@ -61,13 +61,25 @@ for (const doctor of doctors) {
 }
 
 const address = [clinic.city, clinic.address].filter(Boolean).join(', ');
-if (address) byId('address').textContent = address;
+if (address) {
+  byId('address').textContent = address;
+  byId('footer-address').textContent = address;
+  byId('footer-address').hidden = false;
+}
 byId('directions').textContent = clinic.directions;
 for (const line of clinic.hours) byId('hours').append(element('li', line));
+if (clinic.hours.length) {
+  byId('footer-hours').textContent = clinic.hours.join(' · ');
+  byId('footer-hours').hidden = false;
+}
 showLink('map', https(clinic.mapUrl) || (clinic.address ? 'https://yandex.ru/maps/?text=' + encodeURIComponent(address) : ''));
 const booking = https(clinic.bookingUrl);
 const number = clinic.phone.replace(/[^+\d]/g, '');
 const phone = /^\+?\d{7,15}$/.test(number) ? 'tel:' + number : '';
+if (phone) {
+  byId('footer-phone').textContent = clinic.phone;
+  showLink('footer-phone', phone);
+}
 const telegram = /^[a-z][a-z0-9_]{3,31}$/i.test(clinic.telegram) ? 'https://t.me/' + clinic.telegram : '';
 const actions = [
   ['Выбрать время онлайн', booking],
