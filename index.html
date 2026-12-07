@@ -1,18 +1,38 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#82b3cf"><title>Флора Дент — семейная стоматология</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><main id="top">
-<section class="hero"><div class="glass">
-<header><a class="wordmark" href="#top" aria-label="Флора Дент, на главную"><i aria-hidden="true">✳</i>Флора Дент</a><nav aria-label="Меню"><a href="#visit">Первый визит</a><a href="#care">Услуги</a><a href="#team">Специалисты</a></nav><button class="header-button" data-choose>Подобрать приём</button></header>
-<div class="hero-copy"><div class="overline"><b>✧</b> Семейная стоматология</div><h1><span>Здоровье</span><span>в каждой</span><span><em>улыбке.</em></span></h1>
-<div class="hero-bottom"><p>Бережная забота<br>о ваших зубах</p><a class="pill" href="#care">Наши услуги</a></div></div>
-<a class="hero-note" href="#visit"><b>Первый визит</b><span>Как проходит знакомство с врачом</span></a>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#81b7d4"><meta name="description" content="Семейная стоматология. Направления лечения, первый визит, специалисты и контакты.">
+<title>Флора Дент — семейная стоматология</title>
+<link rel="stylesheet" href="style.css"><script defer src="clinic.js"></script><script defer src="app.js"></script>
+</head><body>
+<a class="skip" href="#visit">К содержанию</a>
+<main id="top">
+<section class="hero" aria-labelledby="headline">
+<img id="landscape" class="landscape" src="assets/meadow.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+<canvas id="tooth-motion" class="landscape" aria-hidden="true" hidden></canvas>
+<div class="glass">
+<header><a class="wordmark" href="#top"><i aria-hidden="true">✳</i><span data-brand>Флора Дент</span></a>
+<nav aria-label="Меню"><a href="#care">Услуги и цены</a><a href="#team">Врачи</a><a href="#contacts">Контакты</a></nav>
+<a class="header-button" href="#contacts">Записаться</a></header>
+<div class="hero-copy"><div class="overline"><b aria-hidden="true">✧</b> <span id="hero-location">Семейная стоматология</span></div>
+<h1 id="headline"><span>Здоровье</span><span>в каждой</span><span><em>улыбке.</em></span></h1>
+<p>Профилактика, лечение и восстановление зубов для всей семьи.</p>
+<div class="hero-actions"><a class="pill" href="#contacts">Записаться на приём</a><a class="hero-link" href="#care">Услуги и цены</a></div></div>
+<a class="hero-note" href="#visit"><b>Первый визит</b><span>Как проходит приём</span></a>
 </div></section>
-<section class="section visit" id="visit"><div class="section-kicker">Первый визит</div><h2 class="reveal">Сначала познакомимся.<br><em>Затем обсудим лечение.</em></h2>
-<div class="visit-list"><article><small>Разговор</small><h3>Что вас беспокоит?</h3><p>Обсудим ощущения, прошлый опыт и то, что хочется изменить.</p></article><article><small>Осмотр</small><h3>Посмотрим вместе</h3><p>Врач объяснит, что видит при осмотре и какие вопросы стоит уточнить.</p></article><article><small>План</small><h3>Выберем следующий шаг</h3><p>Разберём варианты, этапы и стоимость до начала лечения.</p></article></div></section>
-<section class="section services" id="care"><div class="section-kicker">Направления</div><h2 class="reveal">Чем мы можем<br><em>вам помочь?</em></h2><div class="service-grid" id="service-list"></div></section>
-<section class="consult"><div class="section-kicker">Консультация</div><h2 class="reveal">Не знаете,<br><em>с чего начать?</em></h2><p>Выберите, с каким вопросом хотите прийти,<br>и посмотрите, какой специалист им занимается.</p><button class="pill" data-choose>Подобрать приём</button></section>
-<section class="section team" id="team"><div class="section-kicker">Специалисты</div><h2 class="reveal">К кому <em>обратиться</em></h2><div class="team-grid">
-<article><div class="portrait p1"></div><h3>Терапевт</h3><p>Осмотр и лечение зубов</p></article><article><div class="portrait p2"></div><h3>Ортодонт</h3><p>Положение зубов и прикус</p></article><article><div class="portrait p3"></div><h3>Гигиенист</h3><p>Профессиональный и домашний уход</p></article></div></section>
-</main><footer><div><a class="footer-name" href="#top">Флора <em>Дент</em></a><p>Демонстрационный сайт стоматологии</p></div><a href="#top">Наверх ↑</a></footer>
-<dialog id="picker"><button class="close" aria-label="Закрыть">×</button><span class="section-kicker">Ваш первый визит</span><h2>Подобрать <em>приём</em></h2><label for="reason">Что хотите обсудить?</label><select id="reason"></select><p id="result" aria-live="polite"></p><small>Демо подбора специалиста. Запись в клинику не оформляется.</small></dialog>
+<section class="section visit" id="visit"><div class="section-kicker">Первый визит</div>
+<h2 class="reveal">Сначала разберёмся.<br><em>Потом составим план.</em></h2>
+<div class="visit-list"><article><small>Разговор</small><h3>Выслушаем</h3><p>Обсудим, что вас беспокоит, какой у вас опыт лечения и чего вы ждёте от приёма.</p></article><article><small>Осмотр</small><h3>Объясним</h3><p>Врач осмотрит зубы и дёсны и расскажет, потребуется ли дополнительная диагностика.</p></article><article><small>План</small><h3>Согласуем</h3><p>Разберём варианты, этапы и стоимость. Вы сможете задать вопросы и решить, как двигаться дальше.</p></article></div></section>
+<section class="section services" id="care"><div class="section-kicker">Услуги и цены</div><h2 class="reveal">Какая помощь<br><em>вам нужна?</em></h2>
+<div class="service-grid" id="service-list"></div><p class="fineprint" id="price-note">Стоимость услуг можно уточнить у администратора. Итоговый план обсуждается после осмотра.</p><a id="price-list" class="text-link" hidden>Открыть прайс-лист</a></section>
+<section class="consult"><div class="section-kicker">Консультация</div><h2 class="reveal">Начните <em>со знакомства.</em></h2><p id="consult-text">Если вы не знаете, к кому записаться, администратор поможет выбрать специалиста.</p><a class="pill" href="#contacts">Связаться с клиникой</a></section>
+<section class="section team" id="team"><div class="section-kicker">Команда</div><h2 class="reveal">Ваши <em>врачи</em></h2><div class="team-grid" id="doctors"></div></section>
+<section class="section faq" id="faq"><div class="section-kicker">Вопросы перед приёмом</div><h2 class="reveal">Хорошо <em>знать заранее.</em></h2>
+<details><summary>Что взять на первый приём?</summary><p>Если у вас есть недавние снимки или выписки по теме визита, возьмите их с собой. Какие документы понадобятся для оформления, уточните у администратора.</p></details>
+<details><summary>Когда я узнаю стоимость?</summary><p>Цену первичного приёма можно уточнить при записи. Если потребуется лечение, обсудите с врачом перечень процедур и стоимость каждого этапа.</p></details>
+<details><summary>Можно ли прийти с ребёнком?</summary><p>При записи назовите возраст ребёнка и цель визита. Администратор уточнит, какой специалист принимает детей и когда есть время.</p></details></section>
+<section class="section contacts" id="contacts"><div class="section-kicker">Контакты и запись</div><h2 class="reveal">Давайте <em>встретимся.</em></h2>
+<div class="contact-grid"><div><h3>Как добраться</h3><address id="address">Адрес и график появятся после подключения клиники.</address><p id="directions"></p><ul id="hours"></ul><a id="map" class="text-link" hidden>Построить маршрут</a></div>
+<div><h3>Записаться на приём</h3><p id="booking-note">На демосайте можно посмотреть, где будут телефон и способы записи клиники.</p><div class="contact-actions" id="contact-actions"></div></div></div></section>
+</main><footer><div><a class="footer-name" href="#top" data-brand>Флора Дент</a><p id="legal"></p><div id="documents"></div></div><a href="#top">Наверх</a></footer>
 </body></html>

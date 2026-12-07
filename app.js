@@ -1,20 +1,149 @@
-const services=[
- ['Терапия','Осмотр, диагностика и обсуждение вариантов восстановления зуба.','Терапевт'],
- ['Ортодонтия','Обсуждение прикуса и вариантов коррекции положения зубов.','Ортодонт'],
- ['Профессиональная гигиена','Подбор профессионального и домашнего ухода.','Гигиенист'],
- ['Первичная консультация','Знакомство с клиникой и разбор вопросов о здоровье зубов.','Терапевт']
-];
-const list=document.querySelector('#service-list'),reason=document.querySelector('#reason'),dialog=document.querySelector('dialog');
-for(const [title,description] of services){
- const item=document.createElement('details'),label=document.createElement('summary'),text=document.createElement('p');
- label.textContent=title;text.textContent=description;item.append(label,text);list.append(item);reason.add(new Option(title));
+const clinic = window.clinic;
+const byId = id => document.getElementById(id);
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
 }
-function update(){const [,description,role]=services[reason.selectedIndex];document.querySelector('#result').textContent=role+'. '+description}
-reason.onchange=update;update();
-for(const button of document.querySelectorAll('[data-choose]'))button.onclick=()=>dialog.showModal();
-document.querySelector('.close').onclick=()=>dialog.close();
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('animated');observer.unobserve(entry.target)}},{threshold:.12});
- for(const node of document.querySelectorAll('.reveal,.visit-list article,.team-grid article,.service-grid details'))observer.observe(node);
+function https(value) {
+  try {
+    const url = new URL(value, document.baseURI);
+    return value && url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
 }
+function link(text, href, className = '') {
+  const node = element('a', text, className);
+  node.href = href;
+  return node;
+}
+function showLink(id, url) {
+  if (!url) return;
+  byId(id).href = url;
+  byId(id).hidden = false;
+}
+
+document.title = clinic.name + ' — стоматология' + (clinic.city ? ' · ' + clinic.city : '');
+for (const node of document.querySelectorAll('[data-brand]')) node.textContent = clinic.name;
+if (clinic.city) byId('hero-location').textContent += ' · ' + clinic.city;
+
+for (const service of clinic.services) {
+  const card = element('details');
+  const summary = element('summary', service.name);
+  summary.append(element('small', service.caption + (service.price ? ' · ' + service.price : '')));
+  card.append(summary, element('p', service.detail), link('Записаться по этой услуге', '#contacts', 'text-link'));
+  byId('service-list').append(card);
+}
+byId('care').hidden = !clinic.services.length;
+const fullPrice = https(clinic.priceListUrl);
+showLink('price-list', fullPrice);
+if (clinic.consultationPrice) byId('consult-text').textContent = 'Первичная консультация — ' + clinic.consultationPrice + '. Администратор поможет выбрать специалиста.';
+
+const doctors = clinic.doctors.filter(doctor => clinic.demo || doctor.name);
+byId('team').hidden = !doctors.length;
+for (const doctor of doctors) {
+  const card = element('article');
+  if (doctor.photo && https(doctor.photo)) {
+    const portrait = element('img', '', 'portrait real');
+    portrait.src = https(doctor.photo);
+    portrait.alt = doctor.name;
+    portrait.loading = 'lazy';
+    card.append(portrait);
+  } else if (clinic.demo && doctor.demoPortrait) {
+    const portrait = element('div', '', 'portrait ' + doctor.demoPortrait);
+    portrait.setAttribute('aria-hidden', 'true');
+    card.append(portrait);
+  }
+  card.append(element('h3', doctor.name || doctor.role), element('p', [doctor.name && doctor.role, doctor.bio].filter(Boolean).join(' · ')));
+  byId('doctors').append(card);
+}
+
+const address = [clinic.city, clinic.address].filter(Boolean).join(', ');
+if (address) byId('address').textContent = address;
+byId('directions').textContent = clinic.directions;
+for (const line of clinic.hours) byId('hours').append(element('li', line));
+showLink('map', https(clinic.mapUrl) || (clinic.address ? 'https://yandex.ru/maps/?text=' + encodeURIComponent(address) : ''));
+const booking = https(clinic.bookingUrl);
+const number = clinic.phone.replace(/[^+\d]/g, '');
+const phone = /^\+?\d{7,15}$/.test(number) ? 'tel:' + number : '';
+const telegram = /^[a-z][a-z0-9_]{3,31}$/i.test(clinic.telegram) ? 'https://t.me/' + clinic.telegram : '';
+const actions = [
+  ['Выбрать время онлайн', booking],
+  [clinic.phone ? 'Позвонить · ' + clinic.phone : '', phone],
+  ['Написать в Telegram', telegram]
+].filter(([, url]) => url);
+actions.forEach(([label, url], index) => byId('contact-actions').append(link(label, url, index === 0 ? 'pill' : 'text-link')));
+if (actions.length) byId('booking-note').textContent = 'Выберите удобный способ связаться с администратором.';
+else if (!clinic.demo) byId('booking-note').textContent = 'Способы записи уточняются.';
+byId('legal').textContent = clinic.demo ? 'Демонстрационный сайт стоматологии. Портреты иллюстративные.' :
+  [clinic.legalName, clinic.license].filter(Boolean).join('\n');
+for (const doc of clinic.documents) if (https(doc.url)) byId('documents').append(link(doc.label, https(doc.url)));
+
+if (!clinic.demo && clinic.address && https(clinic.siteUrl)) {
+  const schema = document.createElement('script');
+  schema.type = 'application/ld+json';
+  schema.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Dentist', name: clinic.name,
+    url: https(clinic.siteUrl), telephone: phone ? clinic.phone : undefined,
+    address: {'@type': 'PostalAddress', streetAddress: clinic.address, addressLocality: clinic.city},
+    hasMap: https(clinic.mapUrl) || undefined
+  });
+  document.head.append(schema);
+}
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('animated');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .12});
+  for (const node of document.querySelectorAll('.reveal,.visit-list article,.team-grid article')) observer.observe(node);
+}
+
+// Shift only the tooth region, blending the edges back into the stationary scene.
+async function animateTooth() {
+  const image = byId('landscape');
+  const canvas = byId('tooth-motion');
+  const context = canvas.getContext('2d');
+  const region = document.createElement('canvas');
+  const patch = region.getContext('2d');
+  if (!context || !patch || motion.matches) return;
+  try { await image.decode(); } catch { return; }
+  canvas.width = 768;
+  canvas.height = 512;
+  region.width = 265;
+  region.height = 325;
+  const left = 427, top = 104;
+  const mask = patch.createRadialGradient(135, 160, 45, 135, 160, 130);
+  mask.addColorStop(0, '#000');
+  mask.addColorStop(.7, '#000');
+  mask.addColorStop(1, 'transparent');
+  const started = performance.now();
+  function frame(now) {
+    const progress = (now - started) / 4300;
+    if (progress >= 1 || motion.matches || document.hidden) { canvas.hidden = true; return; }
+    const lift = -6 * Math.sin(Math.PI * progress) ** 2;
+    const glint = Math.sin(Math.PI * progress) ** 3;
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    patch.globalCompositeOperation = 'source-over';
+    patch.clearRect(0, 0, region.width, region.height);
+    patch.drawImage(image, -left, -top + lift, canvas.width, canvas.height);
+    const light = patch.createRadialGradient(142, 113, 1, 142, 113, 70);
+    light.addColorStop(0, 'rgba(255,244,218,' + .17 * glint + ')');
+    light.addColorStop(1, 'transparent');
+    patch.fillStyle = light;
+    patch.fillRect(0, 0, region.width, region.height);
+    patch.globalCompositeOperation = 'destination-in';
+    patch.fillStyle = mask;
+    patch.fillRect(0, 0, region.width, region.height);
+    context.drawImage(region, left, top);
+    canvas.hidden = false;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+animateTooth();
