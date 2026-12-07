@@ -98,39 +98,45 @@ body{background:var(--paper)}.section-kicker,.visit-list small,h2 em,.team p,.vi
 
 .clinic-footer {
   background: radial-gradient(ellipse at 2% 5%, #315538, transparent 65%), var(--forest);
-  padding-block: clamp(32px, 5vw, 64px);
+  padding-block: 20px 16px;
 }
+.clinic-footer .footer-main,
+.clinic-footer .footer-contact { max-width: 1300px; margin-inline: auto; }
 .clinic-footer .footer-main {
-  max-width: 1300px;
-  margin-inline: auto;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(235px, 330px);
-  align-items: start;
-  gap: clamp(22px, 5vw, 74px);
-  padding-bottom: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px clamp(16px, 3vw, 42px);
+  padding-bottom: 12px;
 }
 .footer-brand { display: inline-flex; align-items: center; gap: .55rem; }
 .footer-brand:hover { text-decoration: none; }
-.footer-brand .footer-name { font-size: clamp(1.9rem, 3.65vw, 3.75rem); }
-.footer-mark { color: var(--acid); font-size: clamp(1.3rem, 2.4vw, 2.2rem); line-height: 1; }
-.footer-overview > p { margin-top: 6px; }
-#footer-docs { margin-top: 16px; font-size: .88rem; }
-.clinic-footer nav.footer-links { gap: 7px; }
-.footer-links strong { margin-bottom: 4px; font-size: .9rem; }
+.footer-brand .footer-name { font-size: clamp(1.6rem, 3vw, 2.45rem); }
+.footer-mark { color: var(--acid); font-size: 1.35rem; line-height: 1; }
+#footer-docs { margin-top: 8px; font-size: .88rem; }
+.clinic-footer nav.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px clamp(10px, 2vw, 28px);
+  font-size: .9rem;
+}
+.clinic-footer .footer-booking { padding: 8px 17px; }
 .clinic-footer .footer-contact {
-  gap: 6px;
-  padding: clamp(15px, 2vw, 23px);
-  background: rgba(235, 250, 229, .06);
-  border: 1px solid rgba(235, 250, 229, .23);
-  border-radius: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff38;
+  font-size: .88rem;
 }
 .clinic-footer .footer-contact p { margin: 0; }
-.clinic-footer .footer-contact-label { color: var(--acid); font-size: .88rem; font-weight: 650; }
-.clinic-footer #footer-phone { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; }
-.clinic-footer #footer-hours { white-space: pre-line; font-size: .9rem; }
-.clinic-footer .footer-contact .pill { justify-self: start; margin-top: 8px; color: #223422; }
+.clinic-footer #footer-phone { font-weight: 600; }
+.clinic-footer #footer-hours { white-space: pre-line; line-height: 1.3; }
 @media (max-width: 760px) {
   #contacts .contact-grid > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
-  .clinic-footer .footer-main { grid-template-columns: 1fr; }
-  .clinic-footer nav.footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-links strong { grid-column: 1 / -1; }
+  .clinic-footer .footer-main { grid-template-columns: minmax(0, 1fr) auto; }
+  .clinic-footer nav.footer-links { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; }
+  .clinic-footer .footer-booking { grid-area: 1 / 2; }
 }
